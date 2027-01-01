@@ -82,7 +82,7 @@ footer{padding:28px 0 44px;font-size:.92rem}
 <section class="pale"><div class="w">
   <h2>Un boîtier, plusieurs modes</h2>
   <div class="modes">
-    <div style="--c:#00e263"><h3>Accordeur</h3><p>Chaque lumière est une note, avec sa couleur. Le trait en haut, c'est le do. Les gros points sont les autres notes naturelles, les petits points les dièses. Tu es juste ? La lumière d'en face s'allume en vert. Sinon, elle passe au blanc, et une lumière voisine s'allume du côté où tu t'écartes, du jaune au rouge.</p></div>
+    <div style="--c:#00e263"><h3>Accordeur</h3><p>Chaque lumière est une note, avec sa couleur. Le trait en haut, c'est le do. Les gros points sont les autres notes naturelles, les petits points les dièses. Tu es juste ? La lumière d'en face s'allume en vert. Sinon, elle passe au blanc, et sa voisine s'allume, du jaune au rouge selon l'écart : d'un côté si tu es trop bas, de l'autre si tu es trop haut.</p></div>
     <div style="--c:#ff0000"><h3>Métronome</h3><p>L'anneau se partage en autant d'arcs de couleur qu'il y a de temps dans la mesure. Chaque temps a sa couleur : tu vois toujours où tu en es.</p></div>
     <div style="--c:#4677ff"><h3>Égaliseur voix</h3><p>Il montre comment l'énergie de ta voix se répartit entre graves et aigus. Sur une même note, change de placement ou de timbre : le dessin lumineux change aussi.</p></div>
     <div style="--c:#9348ff"><h3>Égaliseur musique</h3><p>L'anneau suit la musique autour de toi, des basses aux aigus, et s'adapte tout seul au volume.</p></div>
@@ -142,7 +142,7 @@ const ANIM={
     led(n,TEINTES[n],1); // la note jouée, dans sa couleur
     if(a<JUSTE){led(n+6,"#00e263",1);dire(nom+" : juste");return} // en face : vert si juste, blanc sinon
     const k=(a-JUSTE)/(45-JUSTE);
-    led(n+6,"#fff",1);led(n+Math.sign(e),"hsl("+(55-55*k)+" 100% 50%)",1); // voisine : côté et ampleur de l'écart
+    led(n+6,"#fff",1);led(n+6+Math.sign(e),"hsl("+(55-55*k)+" 100% 50%)",1); // à côté de celle d'en face : sens et ampleur de l'écart
     dire(nom+(e<0?" : trop bas":" : trop haut"))},
   metronome(t){ // quatre temps, quatre arcs de trois lumières
     const b=t*BPM/60, n=Math.floor(b)%4, f=b%1;
