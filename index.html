@@ -23,6 +23,11 @@ p{margin:.6em 0}
 .pourpre a{color:var(--rose)}
 .hero{display:grid;gap:36px;align-items:center;padding-top:36px;padding-bottom:60px}
 .hero svg{width:min(100%,400px);display:block;margin:0 auto}
+.apercu{text-align:center}
+.boutons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.boutons button{font:inherit;font-size:.98rem;font-weight:700;min-height:44px;padding:0 1.05em;border-radius:99px;border:2px solid #fff;background:none;color:#fff;cursor:pointer}
+.boutons button[aria-pressed=true]{background:#fff;color:var(--p)}
+#legende{min-height:3.2em;max-width:34ch;margin:12px auto 0;color:var(--rose)}
 .nom{font-weight:800;font-size:1.3rem;margin:0 0 .8em;color:var(--rose)}
 .btn{display:inline-block;border:0;border-radius:99px;background:#fff;color:var(--p);font:inherit;font-weight:800;padding:.75em 1.5em;text-decoration:none;cursor:pointer}
 .pourpre a.btn{color:var(--p)}
@@ -60,9 +65,18 @@ footer{padding:28px 0 44px;font-size:.92rem}
     <p>Joubal écoute ce que tu chantes ou joues et te répond en lumière. Un accordeur, un métronome et deux égaliseurs, réunis dans un petit boîtier rond métallique.</p>
     <p><a class="btn" href="#interesse">Ça m'intéresse</a></p>
   </div>
+  <div class="apercu">
   <svg viewBox="0 0 54 54" role="img" aria-label="Dessin de Joubal : un anneau de 12 lumières de couleur entouré de 12 repères">
     <use href="#boitier"/><g id="couleurs"></g><circle cx="27" cy="27" r="10.5" fill="#fff"/><circle cx="27" cy="27" r="1" fill="#480936"/>
   </svg>
+  <div class="boutons" id="boutons">
+    <button type="button" data-m="accordeur" aria-pressed="false">Accordeur</button>
+    <button type="button" data-m="metronome" aria-pressed="false">Métronome</button>
+    <button type="button" data-m="voix" aria-pressed="false">Égaliseur voix</button>
+    <button type="button" data-m="musique" aria-pressed="false">Égaliseur musique</button>
+  </div>
+  <p id="legende">Choisis un mode pour voir l'anneau s'animer.</p>
+  </div>
 </div></header>
 
 <section class="pale"><div class="w">
@@ -114,7 +128,41 @@ for(const [k,v] of Object.entries({x:26.326,y:1.88,width:1.348,height:4.82,rx:.6
 $("reperes").append(trait);
 for(let i=1;i<12;i++)rond($("reperes"),i,23,[1,3,6,8,10].includes(i)?.675:1.35);
 const TEINTES=["#ff0000","#ff5b00","#ff9800","#ffcd00","#ffff00","#ceff00","#00e263","#00c5ac","#00d9ff","#4677ff","#9348ff","#ff00c1"];
-TEINTES.forEach((c,i)=>rond($("couleurs"),i,14.75,2,c));
+const L=TEINTES.map((c,i)=>rond($("couleurs"),i,14.75,2,c));
+
+// Aperçu des modes : au repos, le dessin en couleurs ; un bouton lance l'animation du mode
+const led=(i,c,o)=>{const e=L[(i+12)%12];e.setAttribute("fill",o>0?c:"#fff");e.setAttribute("fill-opacity",Math.max(.14,Math.min(1,o)))};
+const dire=x=>{if($("legende").textContent!==x)$("legende").textContent=x};
+const TEMPS=["#4677ff","#00e263","#ffcd00","#ff0000"], BPM=90, JUSTE=12;
+const ANIM={
+  accordeur(t){ // un la puis un do : trop bas, trop haut, puis juste
+    const do_=Math.floor(t/8)%2===1, n=do_?0:9, nom=do_?"Do":"La", u=(t%8)/8;
+    const e=u<.4?-45+90*u/.4:u<.65?45*(1-(u-.4)/.25):0, a=Math.abs(e);
+    for(let i=0;i<12;i++)led(i,"#fff",0);
+    if(a<JUSTE){led(n,"#00e263",1);dire(nom+" : juste");return}
+    const k=(a-JUSTE)/(45-JUSTE), c="hsl("+(55-55*k)+" 100% 52%)";
+    led(n,c,1);led(n+Math.sign(e),c,.3+.5*k);led(n+6,"#fff",1);
+    dire(nom+(e<0?" : trop bas":" : trop haut"))},
+  metronome(t){ // quatre temps, quatre arcs de trois lumières
+    const b=t*BPM/60, n=Math.floor(b)%4, f=b%1;
+    for(let i=0;i<12;i++){const q=Math.floor(i/3);led(i,TEMPS[q],q===n?1-.5*f:.2)}
+    dire("4 temps à 90 BPM")},
+  voix(t){
+    for(let i=0;i<12;i++)led(i,TEINTES[i],.18+.82*(Math.exp(-((i-2-1.2*Math.sin(t*.9))**2)/3)+.85*Math.exp(-((i-7-1.6*Math.sin(t*.6))**2)/2.5)));
+    dire("Les zones de ta voix, des graves aux aigus")},
+  musique(t){
+    for(let i=0;i<12;i++)led(i,TEINTES[i],.16+.84*(.5+.5*Math.sin(t*(2.4+i*.4)+i*1.7))**1.4);
+    dire("Les basses, les médiums et les aigus dansent")}
+};
+let mode=null,t0=0;
+function boucle(ms){if(!mode)return;ANIM[mode](Math.max(0,ms-t0)/1000);requestAnimationFrame(boucle)}
+$("boutons").addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b)return;
+  const avant=mode;mode=b.dataset.m===mode?null:b.dataset.m;t0=performance.now();
+  for(const x of $("boutons").children)x.setAttribute("aria-pressed",x.dataset.m===mode);
+  if(!mode){TEINTES.forEach((c,i)=>led(i,c,1));dire("Choisis un mode pour voir l'anneau s'animer.")}
+  else if(!avant)requestAnimationFrame(boucle)});
+
 
 // Inscriptions
 const f=$("f"),etat=$("etat"),envoi=$("envoi");
