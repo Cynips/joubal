@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joubal, l'accordeur lumineux pour la voix et les instruments</title>
-<meta name="description" content="Un accordeur et deux égaliseurs dans un petit boîtier rond en titane, pensé pour le chant et la musique.">
+<meta name="description" content="Un accordeur, un métronome et deux égaliseurs dans un petit boîtier rond métallique, pensé pour le chant et la musique.">
 <meta name="theme-color" content="#480936">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'%3E%3Ccircle cx='27' cy='27' r='27' fill='%23fff'/%3E%3Ccircle cx='27' cy='27' r='18' fill='none' stroke='%23480936' stroke-width='14'/%3E%3C/svg%3E">
 <style>
@@ -29,12 +29,9 @@ p{margin:.6em 0}
 .btn:disabled{opacity:.6;cursor:not-allowed}
 :focus-visible{outline:3px solid #ff00c1;outline-offset:3px}
 section{padding:60px 0}
-.modes,.quatre,.plus{display:grid;gap:28px}
+.modes,.plus{display:grid;gap:28px}
 .modes>div{border-left:6px solid var(--c);border-radius:6px;padding-left:18px}
-.quatre{gap:48px}
-.quatre svg{width:min(70%,230px);display:block;margin:0 0 16px}
-.modes p,.quatre p,.plus p{margin:.35em 0 0}
-.quatre .etat{font-weight:800;color:var(--p)}
+.modes p,.plus p{margin:.35em 0 0}
 form{max-width:520px;margin-top:20px}
 label{display:block;font-weight:700;margin-top:16px}
 input[type=text],input[type=email]{width:100%;font:inherit;padding:.7em .9em;margin-top:6px;border-radius:14px;border:2px solid var(--rose);background:#fff;color:var(--encre)}
@@ -44,7 +41,7 @@ input[type=text],input[type=email]{width:100%;font:inherit;padding:.7em .9em;mar
 #etat{font-weight:700;min-height:1.6em}
 .note{font-size:.9rem;color:var(--rose)}
 footer{padding:28px 0 44px;font-size:.92rem}
-@media(min-width:780px){.hero{grid-template-columns:1.1fr 1fr;padding-top:64px}.modes,.quatre,.plus{grid-template-columns:1fr 1fr;gap:36px 48px}.quatre{gap:60px 48px}}
+@media(min-width:780px){.hero{grid-template-columns:1.1fr 1fr;padding-top:64px}.modes,.plus{grid-template-columns:1fr 1fr;gap:36px 48px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -60,7 +57,7 @@ footer{padding:28px 0 44px;font-size:.92rem}
   <div>
     <p class="nom">Joubal</p>
     <h1>Vois ta voix, trouve la note juste.</h1>
-    <p>Joubal écoute ce que tu chantes ou joues et te répond en lumière. Un accordeur et deux égaliseurs, réunis dans un petit boîtier rond en titane.</p>
+    <p>Joubal écoute ce que tu chantes ou joues et te répond en lumière. Un accordeur, un métronome et deux égaliseurs, réunis dans un petit boîtier rond métallique.</p>
     <p><a class="btn" href="#interesse">Ça m'intéresse</a></p>
   </div>
   <svg viewBox="0 0 54 54" role="img" aria-label="Dessin de Joubal : un anneau de 12 lumières de couleur entouré de 12 repères">
@@ -71,10 +68,10 @@ footer{padding:28px 0 44px;font-size:.92rem}
 <section class="pale"><div class="w">
   <h2>Un boîtier, plusieurs modes</h2>
   <div class="modes">
-    <div style="--c:#00e263"><h3>Accordeur</h3><p>Il reconnaît la note que tu chantes ou joues, et te dit si elle est juste, trop basse ou trop haute.</p></div>
-    <div style="--c:#ff0000"><h3>Métronome</h3><p>Il bat la mesure en lumière, une couleur par temps. Ce mode est en préparation.</p></div>
-    <div style="--c:#4677ff"><h3>Égaliseur voix</h3><p>Il montre comment l'énergie de ta voix se répartit entre graves et aigus.</p></div>
-    <div style="--c:#9348ff"><h3>Égaliseur musique</h3><p>Il suit la musique autour de toi, des basses aux aigus.</p></div>
+    <div style="--c:#00e263"><h3>Accordeur</h3><p>Chaque lumière est une note. Le trait en haut, c'est le do. Les gros points sont les autres notes naturelles, les petits points les dièses. Vert, tu es juste. Du jaune au rouge, tu t'éloignes, et la lumière voisine montre de quel côté.</p></div>
+    <div style="--c:#ff0000"><h3>Métronome</h3><p>L'anneau se partage en autant d'arcs de couleur qu'il y a de temps dans la mesure. Ce mode est en préparation.</p></div>
+    <div style="--c:#4677ff"><h3>Égaliseur voix</h3><p>Il montre comment l'énergie de ta voix se répartit entre graves et aigus. Sur une même note, change de placement ou de timbre : le dessin lumineux change aussi.</p></div>
+    <div style="--c:#9348ff"><h3>Égaliseur musique</h3><p>L'anneau suit la musique autour de toi, des basses aux aigus, et s'adapte tout seul au volume.</p></div>
   </div>
 </div></section>
 
@@ -85,28 +82,6 @@ footer{padding:28px 0 44px;font-size:.92rem}
     <div><h3>Pour la voix et les instruments</h3><p>Chant, guitare, saxophone, kena, ocarina : le même accordeur te suit partout.</p></div>
     <div><h3>Sans téléphone</h3><p>Pas d'application, pas d'écran, pas de notification au milieu d'une répétition.</p></div>
     <div><h3>Lisible d'un coup d'œil</h3><p>Une couleur et une position suffisent. Tu gardes les yeux sur ta partition ou ton public.</p></div>
-  </div>
-</div></section>
-
-<section class="pale"><div class="w">
-  <h2>Chaque mode en détail</h2>
-  <div class="quatre">
-    <div><svg viewBox="0 0 54 54" data-mode="accordeur" role="img" aria-label="Animation du mode accordeur"></svg>
-      <h3>Accordeur</h3><p class="etat" id="justesse">La</p>
-      <p>Chaque lumière est une note. Le trait en haut marque le do, les gros points les autres notes naturelles, les petits points les dièses.</p>
-      <p>Trop bas, la lumière d'avant s'allume aussi. Trop haut, c'est celle d'après. Plus tu t'éloignes, plus la couleur va du jaune au rouge, et une lumière blanche apparaît en face. Quand il ne reste qu'une lumière verte, tu es juste.</p></div>
-    <div><svg viewBox="0 0 54 54" data-mode="metronome" role="img" aria-label="Animation du mode métronome"></svg>
-      <h3>Métronome</h3><p class="etat">4 temps, 90 BPM. En préparation</p>
-      <p>L'anneau se partage en autant d'arcs qu'il y a de temps dans la mesure. Ici, quatre temps : bleu, vert, jaune, rouge.</p>
-      <p>Tu vois le tempo, et aussi où tu en es dans la mesure, sans aucun bruit pendant que tu joues.</p></div>
-    <div><svg viewBox="0 0 54 54" data-mode="voix" role="img" aria-label="Animation du mode égaliseur voix"></svg>
-      <h3>Égaliseur voix</h3>
-      <p>Une note chantée contient aussi des sons plus aigus, les harmoniques, qui donnent son timbre à ta voix. Chaque lumière correspond à une zone, des graves aux aigus : plus elle brille, plus ta voix y met d'énergie.</p>
-      <p>Tiens une note et change de timbre ou de placement : le dessin lumineux change aussi.</p></div>
-    <div><svg viewBox="0 0 54 54" data-mode="musique" role="img" aria-label="Animation du mode égaliseur musique"></svg>
-      <h3>Égaliseur musique</h3>
-      <p>Les basses, les médiums et les aigus se partagent l'anneau. Chaque lumière réagit vite quand le son monte, puis redescend en douceur.</p>
-      <p>La sensibilité s'adapte toute seule au volume, pour un morceau calme comme pour un concert.</p></div>
   </div>
 </div></section>
 
@@ -140,34 +115,6 @@ $("reperes").append(trait);
 for(let i=1;i<12;i++)rond($("reperes"),i,23,[1,3,6,8,10].includes(i)?.675:1.35);
 const TEINTES=["#ff0000","#ff5b00","#ff9800","#ffcd00","#ffff00","#ceff00","#00e263","#00c5ac","#00d9ff","#4677ff","#9348ff","#ff00c1"];
 TEINTES.forEach((c,i)=>rond($("couleurs"),i,14.75,2,c));
-
-// Une petite animation par mode
-const ANNEAUX={};
-document.querySelectorAll("svg[data-mode]").forEach(s=>{
-  const u=document.createElementNS(NS,"use");u.setAttribute("href","#boitier");s.append(u);
-  ANNEAUX[s.dataset.mode]=[...Array(12).keys()].map(i=>rond(s,i,14.75,2,"#fff"));
-  rond(s,0,0,10.5,"#fff");rond(s,0,0,1,"#480936")});
-const led=(mode,i,c,o)=>{const e=ANNEAUX[mode][(i+12)%12];e.setAttribute("fill",o>0?c:"#fff");e.setAttribute("fill-opacity",Math.max(.14,Math.min(1,o)))};
-const TEMPS=["#4677ff","#00e263","#ffcd00","#ff0000"], BPM=90, LA=9, JUSTE=12;
-function accordeur(t){ // un la qui glisse de trop bas à trop haut
-  const u=(t%9)/8, e=-45+90*u, a=Math.abs(e);
-  for(let i=0;i<12;i++)led("accordeur",i,"#fff",0);
-  if(u>1){$("justesse").textContent="La";return}
-  if(a<JUSTE){led("accordeur",LA,"#00e263",1);$("justesse").textContent="La : juste";return}
-  const k=(a-JUSTE)/(45-JUSTE),c="hsl("+(55-55*k)+" 100% 52%)";
-  led("accordeur",LA,c,1);led("accordeur",LA+Math.sign(e),c,.3+.5*k);led("accordeur",LA+6,"#fff",1);
-  $("justesse").textContent=e<0?"La : trop bas":"La : trop haut"}
-function metronome(t){ // quatre arcs de trois lumières
-  const b=t*BPM/60,n=Math.floor(b)%4,f=b%1;
-  for(let i=0;i<12;i++){const q=Math.floor(i/3);led("metronome",i,TEMPS[q],q===n?1-.55*f:.2)}}
-function egaliseurs(t){
-  for(let i=0;i<12;i++){
-    const v=Math.exp(-((i-2-.8*Math.sin(t*.7))**2)/3)+.8*Math.exp(-((i-7-1.2*Math.sin(t*.5))**2)/2.5);
-    led("voix",i,TEINTES[i],.18+.8*v);
-    led("musique",i,TEINTES[i],.2+.8*(.5+.5*Math.sin(t*(2+i*.37)+i*1.7)))}}
-const dessine=t=>{accordeur(t);metronome(t);egaliseurs(t)};
-if(matchMedia("(prefers-reduced-motion: reduce)").matches)dessine(4);
-else requestAnimationFrame(function b(ms){dessine(ms/1000);requestAnimationFrame(b)});
 
 // Inscriptions
 const f=$("f"),etat=$("etat"),envoi=$("envoi");
