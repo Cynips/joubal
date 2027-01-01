@@ -165,6 +165,8 @@ $("boutons").addEventListener("click",ev=>{
   for(const x of $("boutons").children)x.setAttribute("aria-pressed",x.dataset.m===mode);
   if(!mode){TEINTES.forEach((c,i)=>led(i,c,1));dire("Choisis un mode pour voir l'anneau s'animer.")}
   else if(!avant)requestAnimationFrame(boucle)});
+// À l'arrivée, l'égaliseur musique est déjà lancé (sauf si le visiteur a demandé moins d'animations)
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)$("boutons").querySelector("[data-m=musique]").click();
 
 
 // Inscriptions
