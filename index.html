@@ -147,7 +147,7 @@ const ANIM={
   metronome(t){ // quatre temps, quatre arcs de trois lumières
     const b=t*BPM/60, n=Math.floor(b)%4, f=b%1;
     for(let i=0;i<12;i++){const q=Math.floor(i/3);led(i,TEMPS[q],q===n?1-.5*f:.2)}
-    dire("4 temps à 90 BPM")},
+    dire("Tempo et mesure s'adaptent à ton morceau et se recalent facilement.")},
   voix(t){
     for(let i=0;i<12;i++)led(i,TEINTES[i],.18+.82*(Math.exp(-((i-2-1.2*Math.sin(t*.9))**2)/3)+.85*Math.exp(-((i-7-1.6*Math.sin(t*.6))**2)/2.5)));
     dire("Les zones de ta voix, des graves aux aigus")},
