@@ -27,7 +27,7 @@ p{margin:.6em 0}
 .boutons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
 .boutons button{font:inherit;font-size:.98rem;font-weight:700;min-height:44px;padding:0 1.05em;border-radius:99px;border:2px solid #fff;background:none;color:#fff;cursor:pointer}
 .boutons button[aria-pressed=true]{background:#fff;color:var(--p)}
-#legende{min-height:3.2em;max-width:34ch;margin:12px auto 0;color:var(--rose)}
+#legende{min-height:4.8em;max-width:36ch;margin:12px auto 0;color:var(--rose)}
 .nom{font-weight:800;font-size:1.3rem;margin:0 0 .8em;color:var(--rose)}
 .btn{display:inline-block;border:0;border-radius:99px;background:#fff;color:var(--p);font:inherit;font-weight:800;padding:.75em 1.5em;text-decoration:none;cursor:pointer}
 .pourpre a.btn{color:var(--p)}
@@ -150,7 +150,7 @@ const ANIM={
     dire("Tempo et mesure s'adaptent à ton morceau et se recalent facilement.")},
   voix(t){
     for(let i=0;i<12;i++)led(i,TEINTES[i],.18+.82*(Math.exp(-((i-2-1.2*Math.sin(t*.9))**2)/3)+.85*Math.exp(-((i-7-1.6*Math.sin(t*.6))**2)/2.5)));
-    dire("Les zones de ta voix, des graves aux aigus")},
+    dire("Les zones de ta voix, des graves aux aigus, et un retour rapide sur le mode vocal que tu utilises.")},
   musique(t){
     for(let i=0;i<12;i++)led(i,TEINTES[i],.16+.84*(.5+.5*Math.sin(t*(2.4+i*.4)+i*1.7))**1.4);
     dire("Les basses, les médiums et les aigus dansent")}
