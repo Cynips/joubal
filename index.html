@@ -137,7 +137,8 @@ const dire=x=>{if($("legende").textContent!==x)$("legende").textContent=x};
 const TEMPS=["#4677ff","#00e263","#ffcd00","#ff0000"], BPM=90, JUSTE=12;
 const ANIM={
   accordeur(t){ // un la puis un do : trop bas, trop haut, puis juste
-    const do_=Math.floor(t/8)%2===1, n=do_?0:9, nom=do_?"Do":"La", u=(t%8)/8;
+    const D=16; // durée d'une note, en secondes
+    const do_=Math.floor(t/D)%2===1, n=do_?0:9, nom=do_?"Do":"La", u=(t%D)/D;
     const e=u<.4?-45+90*u/.4:u<.65?45*(1-(u-.4)/.25):0, a=Math.abs(e);
     for(let i=0;i<12;i++)led(i,"#fff",0);
     led(n,TEINTES[n],1); // la note jouée, dans sa couleur
