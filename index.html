@@ -60,8 +60,8 @@ footer{padding:28px 0 44px;color:var(--doux);font-size:.92rem}
   <div class="demo">
     <svg viewBox="0 0 300 300" role="img" aria-label="Simulation de l'anneau de 12 lumières de Joubal">
       <circle cx="150" cy="150" r="140" fill="#8d8792"/><circle cx="150" cy="150" r="132" fill="#b9b3bd"/>
-      <circle cx="150" cy="150" r="104" fill="#120216"/><g id="leds"></g>
-      <circle cx="150" cy="150" r="46" fill="#b9b3bd"/><circle cx="150" cy="150" r="40" fill="#a19ba6"/>
+      <circle cx="150" cy="150" r="98.5" fill="#120216"/><g id="leds"></g>
+      <circle cx="150" cy="150" r="54.4" fill="#b9b3bd"/><circle cx="150" cy="150" r="48" fill="#a19ba6"/>
     </svg>
     <div class="onglets" id="onglets">
       <button type="button" data-m="musique" style="--c:var(--violet)">Musique</button>
@@ -111,12 +111,12 @@ footer{padding:28px 0 44px;color:var(--doux);font-size:.92rem}
 <script>
 // Réglages
 const ENDPOINT = ""; // adresse du script Google qui enregistre les inscriptions
-const CONTACT  = ""; // adresse e-mail publique pour les demandes de suppression
+const CONTACT  = "cynips@cynipsformation.com"; // adresse e-mail publique pour les demandes de suppression
 
 // Anneau de démonstration
 const NS="http://www.w3.org/2000/svg", G=document.getElementById("leds"), L=[];
 for(let i=0;i<12;i++){const a=i*Math.PI/6,c=document.createElementNS(NS,"circle");
-  c.setAttribute("cx",150+75*Math.sin(a));c.setAttribute("cy",150-75*Math.cos(a));c.setAttribute("r",14);G.append(c);L.push(c)}
+  c.setAttribute("cx",150+76.5*Math.sin(a));c.setAttribute("cy",150-76.5*Math.cos(a));c.setAttribute("r",10.4);G.append(c);L.push(c)}
 const NOTES=["do","do dièse","ré","ré dièse","mi","fa","fa dièse","sol","sol dièse","la","la dièse","si"];
 const TXT={musique:"Les basses, les médiums et les aigus dansent autour de l'anneau.",voix:"Le profil de ta voix, des graves aux aigus.",accord:""};
 const legende=document.getElementById("legende"), calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
