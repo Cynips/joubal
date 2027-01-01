@@ -131,7 +131,7 @@ for(let i=1;i<12;i++)rond($("reperes"),i,23,[1,3,6,8,10].includes(i)?.675:1.35);
 const TEINTES=["#ff0000","#ff5b00","#ff9800","#ffcd00","#ffff00","#ceff00","#00e263","#00c5ac","#00d9ff","#4677ff","#9348ff","#ff00c1"];
 const L=TEINTES.map((c,i)=>rond($("couleurs"),i,14.75,2,c));
 
-// Aperçu des modes : au repos, le dessin en couleurs ; un bouton lance l'animation du mode
+// Aperçu des modes : un mode est toujours animé, les boutons passent de l'un à l'autre
 const led=(i,c,o)=>{const e=L[(i+12)%12];e.setAttribute("fill",o>0?c:"#fff");e.setAttribute("fill-opacity",Math.max(.14,Math.min(1,o)))};
 const dire=x=>{if($("legende").textContent!==x)$("legende").textContent=x};
 const TEMPS=["#4677ff","#00e263","#ffcd00","#ff0000"], BPM=90, JUSTE=12;
@@ -158,13 +158,12 @@ const ANIM={
     dire("Les basses, les médiums et les aigus dansent")}
 };
 let mode=null,t0=0;
-function boucle(ms){if(!mode)return;ANIM[mode](Math.max(0,ms-t0)/1000);requestAnimationFrame(boucle)}
+function boucle(ms){ANIM[mode](Math.max(0,ms-t0)/1000);requestAnimationFrame(boucle)}
 $("boutons").addEventListener("click",ev=>{
-  const b=ev.target.closest("button");if(!b)return;
-  const avant=mode;mode=b.dataset.m===mode?null:b.dataset.m;t0=performance.now();
+  const b=ev.target.closest("button");if(!b||b.dataset.m===mode)return;
+  const avant=mode;mode=b.dataset.m;t0=performance.now();
   for(const x of $("boutons").children)x.setAttribute("aria-pressed",x.dataset.m===mode);
-  if(!mode){TEINTES.forEach((c,i)=>led(i,c,1));dire("Choisis un mode pour voir l'anneau s'animer.")}
-  else if(!avant)requestAnimationFrame(boucle)});
+  if(!avant)requestAnimationFrame(boucle)});
 // À l'arrivée, l'égaliseur musique est déjà lancé (sauf si le visiteur a demandé moins d'animations)
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)$("boutons").querySelector("[data-m=musique]").click();
 
